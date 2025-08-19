@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moe Memos PWA</title>
+    <meta name="description" content="Cliente PWA para servidor memos - Captura tus pensamientos e ideas">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#22c55e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="MoeMemos">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="mask-icon" href="/masked-icon.svg" color="#22c55e">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading" class="loading-screen">
+            <div class="loading-spinner"></div>
+            <p>Cargando Moe Memos...</p>
+        </div>
+
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen hidden">
+            <div class="login-container">
+                <div class="logo">
+                    <h1>📝 Moe Memos</h1>
+                    <p>Conecta con tu servidor memos</p>
+                </div>
+                
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="server-url">URL del Servidor</label>
+                        <input type="url" id="server-url" placeholder="https://tu-servidor-memos.com" required>
+                        <small>URL de tu servidor memos (incluye https://)</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="access-token">Token de Acceso</label>
+                        <input type="password" id="access-token" placeholder="Tu token de acceso" required>
+                        <small>Crea un token desde la configuración de tu servidor memos</small>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <span class="btn-text">Conectar</span>
+                        <span class="btn-loading hidden">Conectando...</span>
+                    </button>
+                </form>
+                
+                <div id="login-error" class="error-message hidden"></div>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div id="main-app" class="screen hidden">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-content">
+                    <h1>📝 Moe Memos</h1>
+                    <div class="header-actions">
+                        <button id="refresh-btn" class="btn-icon" title="Actualizar">
+                            <span class="icon">🔄</span>
+                        </button>
+                        <button id="settings-btn" class="btn-icon" title="Configuración">
+                            <span class="icon">⚙️</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- New Memo Form -->
+            <div class="new-memo-section">
+                <form id="memo-form" class="memo-form">
+                    <textarea 
+                        id="memo-content" 
+                        placeholder="¿Qué estás pensando?"
+                        rows="3"
+                        maxlength="1000"
+                    ></textarea>
+                    <div class="memo-form-actions">
+                        <div class="memo-options">
+                            <select id="memo-visibility">
+                                <option value="PRIVATE">🔒 Privado</option>
+                                <option value="PROTECTED">🏠 Protegido</option>
+                                <option value="PUBLIC">🌍 Público</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-text">Publicar</span>
+                            <span class="btn-loading hidden">Publicando...</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Memos List -->
+            <main class="memos-container">
+                <div id="memos-list" class="memos-list">
+                    <!-- Los memos se cargarán aquí dinámicamente -->
+                </div>
+                
+                <div id="no-memos" class="no-memos hidden">
+                    <p>📝 No hay memos aún</p>
+                    <p>¡Escribe tu primer pensamiento arriba!</p>
+                </div>
+                
+                <div id="loading-memos" class="loading-memos hidden">
+                    <div class="loading-spinner small"></div>
+                    <p>Cargando memos...</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Configuración</h2>
+                    <button id="close-settings" class="btn-icon">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-item">
+                        <label>Servidor:</label>
+                        <span id="current-server">-</span>
+                    </div>
+                    <div class="setting-item">
+                        <label>Estado:</label>
+                        <span id="connection-status">Conectado</span>
+                    </div>
+                    <button id="logout-btn" class="btn-secondary">Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="error-toast" class="toast error hidden">
+        <span class="toast-message"></span>
+        <button class="toast-close">✕</button>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="success-toast" class="toast success hidden">
+        <span class="toast-message"></span>
+        <button class="toast-close">✕</button>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

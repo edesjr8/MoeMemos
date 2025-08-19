@@ -1,0 +1,22 @@
+{
+  "name": "moe-memos-pwa",
+  "version": "1.0.0",
+  "description": "PWA para Moe Memos - Cliente web para servidor memos",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "vite preview --port 3000"
+  },
+  "dependencies": {
+    "marked": "^12.0.0",
+    "dompurify": "^3.0.8"
+  },
+  "devDependencies": {
+    "vite": "^5.1.0",
+    "vite-plugin-pwa": "^0.19.0",
+    "workbox-window": "^7.0.0"
+  },
+  "type": "module"
+}
