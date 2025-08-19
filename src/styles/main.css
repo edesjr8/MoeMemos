@@ -526,6 +526,61 @@ button:disabled .btn-loading {
   .app-header {
     padding-top: calc(var(--spacing-md) + env(safe-area-inset-top));
   }
+  
+  body {
+    user-select: none; /* Evitar selección accidental en PWA */
+    -webkit-touch-callout: none; /* Evitar callouts en iOS */
+  }
+  
+  input, textarea {
+    user-select: text; /* Permitir selección en campos de texto */
+  }
+}
+
+/* Indicador de estado offline */
+.offline-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--error-color);
+  color: white;
+  text-align: center;
+  padding: var(--spacing-sm);
+  font-size: 0.875rem;
+  z-index: 1200;
+  transform: translateY(-100%);
+  transition: transform 0.3s ease;
+}
+
+.offline-indicator.show {
+  transform: translateY(0);
+}
+
+/* Mejoras para instalación PWA */
+.install-prompt {
+  position: fixed;
+  bottom: var(--spacing-lg);
+  left: var(--spacing-lg);
+  right: var(--spacing-lg);
+  background-color: var(--primary-color);
+  color: white;
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-lg);
+  z-index: 1100;
+}
+
+.install-prompt button {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius);
+  cursor: pointer;
 }
 
 /* Utilidades */
@@ -543,4 +598,20 @@ button:disabled .btn-loading {
 
 .p-4 {
   padding: var(--spacing-md);
+}
+
+/* Animaciones de carga mejoradas */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading-skeleton {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  background-color: var(--border-color);
+  border-radius: var(--border-radius);
 }

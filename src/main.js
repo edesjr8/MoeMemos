@@ -19,6 +19,9 @@ class MoeMemosApp {
         // Registrar Service Worker
         this.registerServiceWorker();
         
+        // Verificar si estamos online
+        this.setupOnlineOfflineHandlers();
+        
         // Verificar si hay credenciales guardadas
         const credentials = this.storage.getCredentials();
         
@@ -36,12 +39,33 @@ class MoeMemosApp {
             const updateSW = registerSW({
                 onNeedRefresh() {
                     console.log('Nueva versión disponible');
+                    // Mostrar notificación de actualización disponible
+                    if (confirm('Nueva versión disponible. ¿Actualizar ahora?')) {
+                        window.location.reload();
+                    }
                 },
                 onOfflineReady() {
                     console.log('App lista para funcionar offline');
+                    this.ui.showSuccess('App lista para funcionar offline');
                 }
             });
         }
+    }
+
+    setupOnlineOfflineHandlers() {
+        window.addEventListener('online', () => {
+            console.log('Conexión restaurada');
+            this.ui.showSuccess('Conexión restaurada');
+            if (this.api) {
+                this.loadMemos();
+            }
+        });
+
+        window.addEventListener('offline', () => {
+            console.log('Sin conexión - modo offline');
+            this.ui.showError('Sin conexión - usando datos guardados');
+            this.loadCachedMemos();
+        });
     }
 
     async tryAutoLogin(credentials) {
@@ -50,15 +74,29 @@ class MoeMemosApp {
             this.api = new MemosAPI(credentials.serverUrl, credentials.accessToken);
             
             // Verificar conexión
-            await this.api.getCurrentUser();
+            if (navigator.onLine) {
+                await this.api.getCurrentUser();
+            }
             
             this.showMainApp();
-            await this.loadMemos();
+            
+            if (navigator.onLine) {
+                await this.loadMemos();
+            } else {
+                this.loadCachedMemos();
+            }
             
         } catch (error) {
             console.error('Error en auto-login:', error);
-            this.storage.clearCredentials();
-            this.showLoginScreen();
+            
+            // Si estamos offline, intentar cargar datos en cache
+            if (!navigator.onLine) {
+                this.showMainApp();
+                this.loadCachedMemos();
+            } else {
+                this.storage.clearCredentials();
+                this.showLoginScreen();
+            }
         }
     }
 
@@ -214,13 +252,36 @@ class MoeMemosApp {
             const memos = await this.api.listMemos();
             this.memos = memos;
             
+            // Guardar en cache
+            this.storage.cacheMemos(memos);
+            
             this.renderMemos();
             
         } catch (error) {
             console.error('Error cargando memos:', error);
-            this.ui.showError(this.getErrorMessage(error));
+            
+            // Si hay error, intentar cargar desde cache
+            const cachedMemos = this.storage.getCachedMemos();
+            if (cachedMemos) {
+                this.memos = cachedMemos;
+                this.renderMemos();
+                this.ui.showError('Error de conexión - mostrando datos guardados');
+            } else {
+                this.ui.showError(this.getErrorMessage(error));
+            }
         } finally {
             this.ui.showLoadingMemos(false);
+        }
+    }
+
+    loadCachedMemos() {
+        const cachedMemos = this.storage.getCachedMemos();
+        if (cachedMemos) {
+            this.memos = cachedMemos;
+            this.renderMemos();
+            this.ui.showError('Modo offline - mostrando datos guardados');
+        } else {
+            this.ui.showError('No hay datos guardados para modo offline');
         }
     }
 
@@ -360,6 +421,9 @@ class MoeMemosApp {
         }
         if (error.status >= 500) {
             return 'Error del servidor';
+        }
+        if (!navigator.onLine) {
+            return 'Sin conexión a internet';
         }
         return 'Error de conexión. Verifica tu servidor y token.';
     }

@@ -1,44 +1,117 @@
-Moe Memos
-=========
+# Moe Memos PWA
 
-[![justforfunnoreally.dev badge](https://img.shields.io/badge/justforfunnoreally-dev-9ff)](https://justforfunnoreally.dev)
+Una aplicación web progresiva (PWA) para conectar con tu servidor memos y gestionar tus notas de forma privada.
 
-<img alt="Moe Memos" src="https://memos.moe/memos.png" width="160" height="160" />
+## Características
 
-**Moe Memos** is an app to help you capture thoughts and ideas.
+- 📱 **PWA Completa**: Funciona como una app nativa en móviles y escritorio
+- 🔒 **Privada**: Conecta directamente con tu servidor memos personal
+- 🌐 **Offline**: Funciona sin conexión usando datos en caché
+- ⚡ **Rápida**: Optimizada para rendimiento y experiencia de usuario
+- 🎨 **Responsive**: Se adapta a cualquier tamaño de pantalla
+- 🔄 **Auto-actualización**: Se actualiza automáticamente cuando hay nuevas versiones
 
-*To use this app, you must have a self-hosted [✍️memos](https://github.com/usememos/memos) server set up and running.*
+## Instalación en Easypanel
 
-## Installation
+### Opción 1: Docker Compose
 
-[![Download Moe Memos on the App Store](https://memos.moe/app-store-badge.svg)](https://apps.apple.com/app/moe-memos/id1643902185)
+1. Clona este repositorio en tu servidor
+2. Modifica el `docker-compose.yml` con tu dominio
+3. Ejecuta:
 
-Moe Memos is available on App Store for free. You can also build this app with Xcode and run on your devices. iOS 15 or higher is required.
+```bash
+docker-compose up -d
+```
 
-## Features
+### Opción 2: Dockerfile directo
 
-![Screenshot](https://memos.moe/screenshot.png)
+1. Construye la imagen:
 
-- Write memos like tweeting to yourself
-- Sync with your own ✍️memos server
-- Basic Markdown and image support
-- Group memos with tags
-- Pin and search memos
-- View your progress with a graph
-- Dark Mode and Dynamic Type support
-- Available on iPhone and iPad with multitasking support
-- Full privacy protection, no data collection
+```bash
+docker build -t moe-memos-pwa .
+```
 
-Moe Memos is a third-party client for [✍️memos](https://github.com/usememos/memos) and both projects aren't affiliated with each other.
+2. Ejecuta el contenedor:
 
-## Development
+```bash
+docker run -d -p 3000:80 --name moe-memos-pwa moe-memos-pwa
+```
 
-Moe Memos tends to keep minimal and optimized for best native experience. It uses modern Swift and Apple platform features such as SwiftUI, async await and it keeps dependencies as few as possible.
+### Opción 3: Despliegue estático
 
-Any contributions are greatly appreciated.
+1. Instala las dependencias:
 
-## License
+```bash
+npm install
+```
 
-The iOS version of Moe Memos is under [MPLv2](LICENSE).
+2. Construye la aplicación:
 
-While the open source license doesn't prevent anyone rename and repackage this app to distribute, it violates App Store Review Guidelines 4.1 to do so. It's welcome to build apps based off of the code in this repository and make it meaningfully different.
+```bash
+npm run build
+```
+
+3. Sirve los archivos de la carpeta `dist` con tu servidor web favorito
+
+## Configuración
+
+### Servidor Memos
+
+La aplicación es compatible con:
+- Memos v0.x (API v0)
+- Memos v1.x (API v1)
+
+### Variables de Entorno
+
+No requiere variables de entorno. La configuración se hace desde la interfaz de usuario.
+
+## Uso
+
+1. Abre la aplicación en tu navegador
+2. Ingresa la URL de tu servidor memos
+3. Ingresa tu token de acceso (créalo desde la configuración de tu servidor memos)
+4. ¡Comienza a escribir tus memos!
+
+### Instalación como PWA
+
+En dispositivos móviles y navegadores compatibles:
+1. Abre la aplicación en el navegador
+2. Busca la opción "Agregar a pantalla de inicio" o "Instalar app"
+3. Confirma la instalación
+
+## Desarrollo
+
+```bash
+# Instalar dependencias
+npm install
+
+# Servidor de desarrollo
+npm run dev
+
+# Construir para producción
+npm run build
+
+# Vista previa de la construcción
+npm run preview
+```
+
+## Tecnologías
+
+- **Vite**: Build tool y servidor de desarrollo
+- **Vanilla JavaScript**: Sin frameworks pesados
+- **PWA**: Service Workers, Web App Manifest
+- **CSS Variables**: Theming y responsive design
+- **Local Storage**: Persistencia de datos offline
+
+## Compatibilidad
+
+- ✅ Chrome/Chromium 80+
+- ✅ Firefox 75+
+- ✅ Safari 13+
+- ✅ Edge 80+
+- ✅ iOS Safari 13+
+- ✅ Android Chrome 80+
+
+## Licencia
+
+Este proyecto está bajo la licencia MIT. Ver el archivo LICENSE para más detalles.

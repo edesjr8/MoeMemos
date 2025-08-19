@@ -3,6 +3,7 @@ export class MemosAPI {
         this.serverUrl = serverUrl;
         this.accessToken = accessToken;
         this.baseURL = `${serverUrl}/api/v1`;
+        this.version = null; // Cache de la versión detectada
     }
 
     async request(endpoint, options = {}) {
@@ -40,15 +41,22 @@ export class MemosAPI {
 
     // Detectar versión de memos (v0 o v1)
     async detectVersion() {
+        // Si ya detectamos la versión, usarla
+        if (this.version) {
+            return this.version;
+        }
+        
         try {
             // Intentar v1 primero
             await this.request('/auth/status', { method: 'POST' });
-            return 'v1';
+            this.version = 'v1';
+            return this.version;
         } catch (error) {
             try {
                 // Intentar v0
                 await this.request('/user/me');
-                return 'v0';
+                this.version = 'v0';
+                return this.version;
             } catch (error2) {
                 throw new Error('No se pudo detectar la versión del servidor memos');
             }
@@ -69,10 +77,10 @@ export class MemosAPI {
         const version = await this.detectVersion();
         
         if (version === 'v1') {
-            const response = await this.request('/memos?pageSize=100');
+            const response = await this.request('/memos?pageSize=100&state=NORMAL');
             return response.memos || [];
         } else {
-            return await this.request('/memo');
+            return await this.request('/memo?rowStatus=NORMAL');
         }
     }
 
@@ -148,6 +156,17 @@ export class MemosAPI {
         } else {
             const tags = await this.request('/tag');
             return tags.map(name => ({ name }));
+        }
+    }
+
+    // Método para verificar el estado del servidor
+    async getServerStatus() {
+        const version = await this.detectVersion();
+        
+        if (version === 'v1') {
+            return await this.request('/workspace/profile');
+        } else {
+            return await this.request('/status');
         }
     }
 }

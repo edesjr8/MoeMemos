@@ -79,9 +79,9 @@ export class StorageManager {
             
             const cacheData = JSON.parse(stored);
             
-            // Cache válido por 1 hora
-            const oneHourAgo = Date.now() - (60 * 60 * 1000);
-            if (cacheData.timestamp < oneHourAgo) {
+            // Cache válido por 24 horas para mejor experiencia offline
+            const oneDayAgo = Date.now() - (24 * 60 * 60 * 1000);
+            if (cacheData.timestamp < oneDayAgo) {
                 return null;
             }
             

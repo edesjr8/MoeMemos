@@ -11,6 +11,10 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="MoeMemos">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="MoeMemos">
+    <meta name="msapplication-TileColor" content="#22c55e">
+    <meta name="msapplication-config" content="/browserconfig.xml">
     
     <!-- Icons -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -21,6 +25,23 @@
     <link rel="stylesheet" href="/src/styles/main.css">
 </head>
 <body>
+    <!-- Indicador offline -->
+    <div id="offline-indicator" class="offline-indicator">
+        📡 Sin conexión - Modo offline
+    </div>
+
+    <!-- Prompt de instalación PWA -->
+    <div id="install-prompt" class="install-prompt hidden">
+        <div>
+            <strong>📱 Instalar MoeMemos</strong>
+            <p>Instala la app para una mejor experiencia</p>
+        </div>
+        <div>
+            <button id="install-button">Instalar</button>
+            <button id="dismiss-install">✕</button>
+        </div>
+    </div>
+
     <div id="app">
         <!-- Loading Screen -->
         <div id="loading" class="loading-screen">
