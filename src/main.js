@@ -199,8 +199,11 @@ class MoeMemosApp {
             const user = await this.api.getCurrentUser();
             console.log('Usuario conectado:', user);
             
-            // Guardar credenciales
-            this.storage.saveCredentials(normalizedUrl, accessToken);
+            // Guardar credenciales solo si el usuario lo desea
+            const rememberMe = document.getElementById('remember-me').checked;
+            if (rememberMe) {
+                this.storage.saveCredentials(normalizedUrl, accessToken);
+            }
             
             this.ui.showSuccess('¡Conectado exitosamente!');
             this.showMainApp();

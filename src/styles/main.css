@@ -153,6 +153,18 @@ body {
   font-size: 0.875rem;
 }
 
+.form-group-checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-sm);
+  justify-content: center;
+}
+
+.form-group-checkbox input {
+  width: auto;
+  height: auto;
+}
+
 /* Buttons */
 .btn-primary, .btn-secondary {
   padding: var(--spacing-md) var(--spacing-lg);
